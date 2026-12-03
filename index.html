@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f74e0">
+<title>Parth Shethia — Portfolio Depot</title>
+<meta name="description" content="Parth Sushil Shethia — Application Security Engineer. Web and API penetration testing, SAST/DAST/SCA automation, AI/LLM security.">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=cabinet-grotesk@400,500,600,700,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap">
+<style>
+/* ============================================================
+   THE PORTFOLIO DEPOT — shipping-container crane portfolio
+   One rAF clock drives the box and the claw, so they never drift.
+   ============================================================ */
+
+@property --w    { syntax:'<length>'; inherits:true; initial-value:240px }
+@property --h    { syntax:'<length>'; inherits:true; initial-value:104px }
+@property --d    { syntax:'<length>'; inherits:true; initial-value:96px }
+@property --span { syntax:'<length>'; inherits:true; initial-value:254px }
+@property --drop { syntax:'<length>'; inherits:true; initial-value:60px }
+@property --finger-length { syntax:'<length>'; inherits:true; initial-value:37px }
+@property --jaw  { syntax:'<angle>';  inherits:true; initial-value:20deg }
+
+:root{
+  --display:'Clash Display','Arial Black',Arial,sans-serif;
+  --body:'Cabinet Grotesk','Helvetica Neue',Arial,sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --ease:cubic-bezier(.55,0,.25,1);
+  --yellow:#ffd23f;
+  color:#fff;font-family:var(--body);font-synthesis:none;
+  -webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;overflow-x:hidden}
+/* The stage takes whatever the header leaves, so a wrapped nav can never
+   push the pile off the bottom of the screen. */
+body{background:#0f74e0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:5px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- 02 / navigation ---------- */
+header{
+  flex:none;height:72px;padding:0 48px;display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;position:relative;z-index:30;background:#0f74e0;
+}
+.logo{justify-self:start;display:flex;align-items:center;width:112px;min-height:40px;background:none;border:0;padding:0}
+.logo img{width:100%;filter:invert(1);mix-blend-mode:screen;display:none}
+.logo.has-logo img{display:block}
+.logo.has-logo .wordmark{display:none}
+.wordmark{font-family:var(--display);font-weight:700;font-size:38px;letter-spacing:-.08em;transform:rotate(-7deg);line-height:1;text-shadow:1px 1px 0 #d5e8ff}
+.wordmark span{color:var(--yellow)}
+nav{display:flex;align-items:center;gap:clamp(10px,1.9vw,28px)}
+nav button{border:0;background:none;padding:8px 2px;color:#e6f3ff;font-size:15px;font-weight:800;white-space:nowrap;position:relative}
+nav button::after{content:'';position:absolute;bottom:2px;left:50%;right:50%;height:2px;background:var(--yellow);transition:left .22s var(--ease),right .22s var(--ease)}
+nav button:hover::after,nav button[aria-current=true]::after{left:0;right:0}
+.talk{justify-self:end;font-family:var(--display);font-size:20px;font-weight:600;white-space:nowrap;transition:color .2s}
+.talk:hover{color:var(--yellow)}
+
+/* ---------- 01 / stage ---------- */
+.stage{
+  flex:1 1 auto;min-height:620px;
+  position:relative;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#0f74e0,#1f93f2 55%,#46b8ff);
+  --rail:49px;
+}
+.stage::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(to right,#ffffff14 1px,transparent 1px),
+                   linear-gradient(to bottom,#ffffff14 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.depot-label{position:absolute;top:14px;left:48px;font-size:11px;font-weight:800;letter-spacing:.15em;color:#d7ecff;z-index:2}
+.backdrop{
+  position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);
+  font:700 clamp(90px,19vw,330px)/.85 var(--display);letter-spacing:-.04em;
+  white-space:nowrap;user-select:none;pointer-events:none;color:#fff;opacity:.97;z-index:0;
+}
+
+/* ---------- 03 / rail + claw ---------- */
+.rail{
+  position:absolute;left:0;right:0;top:var(--rail);height:16px;
+  border:1px solid #eefaff;border-radius:3px;
+  background:linear-gradient(#fff 0%,#f5f9fc 32%,#d0dbe5 65%,#fbfdff 100%);
+  box-shadow:0 5px 12px #003a8c3b;z-index:22;pointer-events:none;
+}
+.rail::after{content:'';position:absolute;left:0;right:0;top:7px;border-top:1px dashed #8ea5b66b}
+.crane{
+  position:absolute;top:var(--rail);left:50%;width:0;height:0;z-index:24;pointer-events:none;
+  --span:254px;--drop:14px;--jaw:22deg;--finger-length:37px;
+}
+.carriage{
+  position:absolute;top:-9px;left:-34px;width:68px;height:34px;border-radius:10px;
+  background:linear-gradient(#fff,#e8eef3);border:1px solid #fff;
+  box-shadow:0 4px 7px #06498b45,inset 0 -3px 4px #b7cad9;
+}
+.wheel{
+  position:absolute;top:10px;width:10px;height:10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#b5c4d2,#6d879b);
+  border:2px solid #fff;box-shadow:0 1px 2px #9baab6;
+}
+.wheel:first-of-type{left:9px}
+.wheel:last-of-type{right:9px}
+.wheel::after{content:'';position:absolute;width:2px;height:4px;top:0;left:2px;background:#eaf3f8;border-radius:1px}
+.crane.travel .wheel{animation:wheel-turn .45s linear infinite}
+@keyframes wheel-turn{to{transform:rotate(360deg)}}
+.rod{
+  position:absolute;top:20px;left:-6px;width:12px;height:var(--drop);border-radius:3px;
+  background:linear-gradient(90deg,#8295a5,#f9fdff 44%,#d4dde6 62%,#8295a5);
+  box-shadow:2px 2px 4px #06539950,inset 0 0 0 1px #879bab66;
+}
+.rod::before{
+  content:'';position:absolute;top:0;left:-3px;width:18px;height:56%;max-height:90px;border-radius:4px;
+  background:linear-gradient(90deg,#8f9eaa,#fff 45%,#b3c1ce);box-shadow:1px 2px 3px #00468b44;
+}
+.grip{
+  position:absolute;top:calc(20px + var(--drop));left:-36px;width:72px;height:34px;border-radius:12px;
+  background:linear-gradient(#fff,#e4ebf2);border:1px solid #fff;
+  box-shadow:inset 0 -4px 4px #b6c8d8,0 3px 7px #003d893b;
+}
+.grip::after{
+  content:'';position:absolute;left:27px;top:10px;width:16px;height:6px;border-radius:10px;
+  background:#b1bfc9;transition:background .22s,box-shadow .22s;
+}
+.crane.locked .grip::after{background:#57cf90;box-shadow:0 0 8px #57cf90aa,inset 0 1px 1px #fff8}
+.finger{
+  position:absolute;top:calc(20px + var(--drop) + 23px);width:calc(var(--span)/2);height:11px;border-radius:6px;
+  background:linear-gradient(#fff,#dbe5ed);
+  box-shadow:0 3px 4px #003d8933,inset 0 -2px 2px #b7c9da;
+}
+.finger::before{
+  content:'';position:absolute;top:0;width:12px;height:var(--finger-length);border-radius:5px;
+  background:linear-gradient(90deg,#fff,#d6e2ec);box-shadow:0 2px 4px #074d8f44;
+}
+.finger::after{
+  content:'';position:absolute;top:calc(var(--finger-length) - 9px);width:21px;height:10px;border-radius:5px;
+  background:linear-gradient(#fff,#c9d9e5);
+}
+.finger.left{right:0;transform-origin:right center;transform:rotate(var(--jaw))}
+.finger.right{left:0;transform-origin:left center;transform:rotate(calc(-1 * var(--jaw)))}
+.finger.left::before,.finger.left::after{left:0}
+.finger.right::before,.finger.right::after{right:0}
+
+/* ---------- 04 / the containers ---------- */
+.container{
+  position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);
+  transform:translate(-50%,-50%);perspective:1250px;z-index:var(--z,1);
+  --ribs:repeating-linear-gradient(90deg,#ffffff16 0px,#ffffff08 2px,#00000013 4px,#00000026 6px,transparent 8px,transparent 13px);
+  --rx:-14deg;--ry:-24deg;--rz:6deg;
+}
+.container.fetching{z-index:20}
+.container.held{z-index:21}
+.lift{width:100%;height:100%;transform-style:preserve-3d;transition:transform .26s var(--ease);will-change:transform}
+.container:not(.held):not(.fetching):hover .lift,
+.container:not(.held):not(.fetching):focus-within .lift{transform:translateY(-10px)}
+.stage.busy .container .lift{transform:none}
+.cube{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transform:rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+}
+.face{
+  position:absolute;top:50%;left:50%;
+  border:1px solid color-mix(in srgb,var(--dark) 85%,#111);
+  background-color:var(--c);background-image:var(--ribs);
+  box-shadow:inset 0 0 0 3px #ffffff0c;backface-visibility:hidden;pointer-events:none;
+}
+.back{width:var(--w);height:var(--h);background-color:var(--dark);transform:translate(-50%,-50%) rotateY(180deg) translateZ(calc(var(--d)/2))}
+.end{
+  width:var(--d);height:var(--h);background-color:var(--dark);
+  background-image:linear-gradient(90deg,transparent 49%,#0006 49%,#0006 51%,transparent 51%),var(--ribs);
+}
+.end.left{transform:translate(-50%,-50%) rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.end.right{transform:translate(-50%,-50%) rotateY(90deg) translateZ(calc(var(--w)/2))}
+.top,.bottom{width:var(--w);height:var(--d);background-image:repeating-linear-gradient(90deg,#ffffff28 0 2px,#00000016 3px 5px,transparent 7px 13px)}
+.top{transform:translate(-50%,-50%) rotateX(90deg) translateZ(calc(var(--h)/2));background-color:color-mix(in srgb,var(--c) 80%,white)}
+.bottom{transform:translate(-50%,-50%) rotateX(-90deg) translateZ(calc(var(--h)/2));background-color:var(--dark)}
+
+/* inner wall, visible the instant the doors crack open */
+/* The inner wall uses the SAME recipe as the text panel that lands on top of
+   it, so the handover from swinging doors to readable content is invisible. */
+.interior{
+  position:absolute;inset:2px;transform:translateZ(calc(var(--d)/2 - 3px));
+  background:
+    radial-gradient(ellipse 130% 85% at 50% -12%,color-mix(in srgb,var(--c) 30%,transparent),transparent 68%),
+    repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 18px),
+    linear-gradient(168deg,color-mix(in srgb,var(--dark) 52%,#0a1523),#0a1322 72%);
+  border:2px solid var(--dark);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 26%,transparent),
+             inset 0 16px 38px #00000059;
+  pointer-events:none;
+}
+
+/* ---------- doors ---------- */
+.front{position:absolute;inset:0;transform:translateZ(calc(var(--d)/2));transform-style:preserve-3d}
+.door{
+  position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;pointer-events:none;
+  transition:transform 520ms var(--ease);
+}
+.door.left{left:0;transform-origin:left center}
+.door.right{right:0;transform-origin:right center}
+.door-skin{
+  position:absolute;inset:0;border:1px solid var(--dark);
+  background-color:var(--c);background-image:var(--ribs);overflow:hidden;
+  backface-visibility:hidden;box-shadow:inset 0 0 0 3px #ffffff13;
+}
+.door-skin::after{content:'';position:absolute;inset:4px;border:1px solid #0002;pointer-events:none}
+.door-inner{
+  position:absolute;inset:0;background-color:var(--dark);background-image:var(--ribs);
+  border:2px solid var(--dark);transform:rotateY(180deg);backface-visibility:hidden;
+  box-shadow:inset 0 0 0 4px #ffffff12;
+}
+.container.is-open .door{transition:transform 980ms cubic-bezier(.17,.78,.24,1.06)}
+.container.is-open .door.left{transform:rotateY(-122deg)}
+.container.is-open .door.right{transform:rotateY(122deg)}
+.label{
+  position:absolute;top:10%;width:calc(var(--w)*.89);color:#fff;
+  font:700 calc(var(--h)*.245)/.84 var(--display);letter-spacing:-.035em;
+  white-space:nowrap;text-shadow:0 1px 1px #0002;
+}
+.door.left .label{left:calc(var(--w)*.055)}
+.door.right .label{left:calc(var(--w)*-.445)}
+.tag{position:absolute;bottom:9%;right:9%;font:800 max(8px,calc(var(--h)*.1))/1 var(--body);letter-spacing:.12em;color:#fff}
+.latch{position:absolute;bottom:13%;width:3px;height:16%;border-radius:2px;background:#ffffff99;box-shadow:1px 1px 1px #0004}
+.door.left .latch{right:5px}
+.door.right .latch{left:5px}
+.pick-button{
+  position:absolute;inset:0;background:transparent;border:0;padding:0;
+  transform:translateZ(calc(var(--d)/2 + 2px));outline:none;z-index:3;
+}
+.pick-button:focus-visible{outline:3px solid var(--yellow);outline-offset:-5px}
+.container.is-open .pick-button,.container.held .pick-button{pointer-events:none;visibility:hidden}
+
+/* ---------- 06 / what is inside ----------
+   The reader lives OUTSIDE the 3D context so the type stays crisp. */
+.reader{
+  position:absolute;inset:3px;z-index:30;display:flex;align-items:stretch;justify-content:center;
+  visibility:hidden;opacity:0;pointer-events:none;overflow:hidden;
+  /* lit from above by the container's own colour, so the inside of the red
+     box feels like the inside of THE red box */
+  background:
+    radial-gradient(ellipse 130% 85% at 50% -12%,color-mix(in srgb,var(--c) 30%,transparent),transparent 68%),
+    repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 18px),
+    linear-gradient(168deg,color-mix(in srgb,var(--dark) 52%,#0a1523),#0a1322 72%);
+  border:2px solid var(--dark);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 26%,transparent),
+             inset 0 16px 38px #00000059;
+  color:#dce6f3;font-size:clamp(11px,calc(var(--h)*.066),17px);
+}
+/* a soft fade at the floor of the box, so "there is more below" reads as
+   intent rather than a clipped line */
+.reader::after{
+  content:'';position:absolute;left:2px;right:2px;bottom:0;height:2.4em;pointer-events:none;z-index:2;
+  background:linear-gradient(#0a132200,#0a1322cc 72%,#0a1322);
+  opacity:0;transition:opacity .25s;
+}
+.reader.scrollable::after{opacity:1}
+/* the wall stays lit behind the doors the whole way; only the text arrives late */
+.container.is-open .reader{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .3s .26s}
+.container.is-open .lift{pointer-events:none}
+.content{
+  width:100%;padding:.8em 1.05em;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;touch-action:pan-y;scrollbar-gutter:stable;
+  text-align:center;line-height:1.32;
+  scrollbar-width:thin;scrollbar-color:var(--accent) transparent;
+}
+.content::-webkit-scrollbar{width:7px}
+.content::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px}
+.content::-webkit-scrollbar-track{background:#ffffff0d}
+.kicker{
+  display:inline-block;font-weight:800;font-size:.6em;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--accent);padding:.32em .8em;border-radius:100px;
+  border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
+  background:color-mix(in srgb,var(--accent) 12%,transparent);
+}
+.content h1,.content h2{font:700 2.05em/1 var(--display);letter-spacing:-.04em;margin:.16em 0 .26em;color:#fff;outline:none}
+.content em{font:400 italic 1.14em/.8 var(--serif);color:var(--accent)}
+.content p{margin:.3em auto 0;max-width:38em;font-size:.92em}
+.content b{color:#fff}
+.lede{font-size:.98em!important}
+.meta{color:#b9c9dd;font-size:.82em!important;letter-spacing:.02em}
+/* ---------- one card, used by every section that has a list of things ----
+   Each card is its own panel with an accent spine, so three achievements
+   read as three achievements rather than one run of text. */
+.cards{display:grid;gap:.42em;text-align:left;max-width:40em;margin:.55em auto 0}
+.cards article{
+  position:relative;display:grid;grid-template-columns:1fr auto;gap:0 .7em;
+  align-items:baseline;padding:.5em .75em .55em .9em;border-radius:.55em;
+  background:linear-gradient(#ffffff12,#ffffff05);
+  border:1px solid color-mix(in srgb,var(--accent) 26%,#ffffff1a);
+}
+.cards article::before{
+  content:'';position:absolute;left:0;top:.5em;bottom:.5em;width:3px;
+  border-radius:0 3px 3px 0;background:var(--accent);
+}
+.cards .src{
+  grid-column:1;font-size:.62em;font-weight:800;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--accent);
+}
+.cards small{
+  grid-column:2;grid-row:1;font-size:.68em;font-weight:700;letter-spacing:.05em;
+  color:#9db1cb;white-space:nowrap;text-align:right;
+}
+.cards b{grid-column:1/-1;display:block;font-size:1.02em;margin-top:.1em;color:#fff}
+.cards p{grid-column:1/-1;margin:.14em 0 0;font-size:.82em;line-height:1.3;color:#bdcde2;max-width:none}
+/* the link rides on the end of the description line — a card is one block,
+   not four stacked rows */
+.go{
+  font-weight:800;white-space:nowrap;color:var(--accent);
+  border-bottom:1px solid color-mix(in srgb,var(--accent) 55%,transparent);
+}
+.go:hover{color:#fff;border-bottom-color:#fff}
+
+/* ---------- certificate tiles ---------- */
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:.45em;max-width:36em;margin:.6em auto 0;text-align:left}
+.cert{
+  display:block;padding:.55em .75em;border-radius:.55em;
+  border:1px solid color-mix(in srgb,var(--accent) 30%,#ffffff1a);
+  background:linear-gradient(#ffffff12,#ffffff05);
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.cert:hover{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:var(--accent);transform:translateY(-2px)}
+.cert b{display:block;font-size:.92em;line-height:1.16;color:#fff}
+.cert span{display:block;margin-top:.22em;font-size:.68em;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+
+/* ---------- the degree block ---------- */
+/* wide enough that the degree title and the college name each hold one line */
+.degree{
+  max-width:34em;margin:.6em auto 0;padding:.8em 1.1em;border-radius:.65em;
+  border:1px solid color-mix(in srgb,var(--accent) 30%,#ffffff1a);
+  background:linear-gradient(#ffffff12,#ffffff05);
+}
+.degree .deg-title{font:700 1.42em/1.05 var(--display);letter-spacing:-.025em;color:#fff}
+.degree .deg-spec{margin-top:.3em;font-size:.84em;font-weight:800;letter-spacing:.07em;color:var(--accent)}
+.degree .deg-school{margin-top:.45em;font-size:.86em;line-height:1.3;color:#c9d8ea}
+.degree .deg-when{
+  display:inline-block;margin-top:.5em;padding:.32em .85em;border-radius:100px;
+  font-size:.68em;font-weight:800;letter-spacing:.13em;color:var(--accent);
+  border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+  background:color-mix(in srgb,var(--accent) 12%,transparent);
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em;margin:.45em auto .1em;max-width:30em}
+.stats div{
+  border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:.55em;
+  padding:.34em .2em;background:linear-gradient(#ffffff12,#ffffff04);
+}
+.stats b{display:block;font:700 1.55em/1 var(--display);color:var(--accent)}
+.stats span{display:block;font-size:.62em;line-height:1.15;margin-top:.28em;color:#cfdcec}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em;margin:.55em auto 0}
+.chip{
+  display:inline-block;border-radius:100px;padding:.36em .85em;font-size:.8em;white-space:nowrap;
+  border:1px solid color-mix(in srgb,var(--accent) 34%,transparent);
+  background:color-mix(in srgb,var(--accent) 10%,transparent);
+  transition:background .18s,border-color .18s,color .18s;
+}
+a.chip:hover{background:color-mix(in srgb,var(--accent) 24%,transparent);border-color:var(--accent);color:#fff}
+.email{
+  display:inline-block;border:0;border-radius:100px;padding:.45em .95em;margin-top:.7em;
+  background:var(--accent);color:#101c2c;font-weight:800;font-size:.86em;
+  max-width:100%;overflow-wrap:anywhere;transition:filter .18s;
+}
+.email:hover{filter:brightness(1.12)}
+
+/* ---------- 05 / idle state + hint ---------- */
+.idle-card{
+  position:absolute;left:50%;top:33%;transform:translate(-50%,-50%);
+  width:min(640px,86%);text-align:center;z-index:5;pointer-events:none;
+  opacity:0;transition:opacity .45s var(--ease),transform .45s var(--ease);
+}
+.stage.idle .idle-card{opacity:1}
+.stage:not(.idle) .idle-card{transform:translate(-50%,-50%) translateY(-18px)}
+.idle-card .eyebrow{font-size:11px;font-weight:800;letter-spacing:.22em;color:#d7ecff}
+.idle-card .eyebrow b{color:var(--yellow)}
+.idle-card h1{
+  font:700 clamp(30px,5.1vw,62px)/.94 var(--display);letter-spacing:-.045em;
+  margin:.18em 0 .1em;text-shadow:0 3px 18px #0b4f9638;
+}
+.idle-card h1 em{font:400 italic 1.08em/.8 var(--serif);color:var(--yellow)}
+.idle-card .role{font-size:clamp(12px,1.45vw,17px);font-weight:700;color:#eaf4ff;margin:0}
+.idle-card .cue{
+  display:inline-flex;align-items:center;gap:.5em;margin-top:14px;
+  font-size:11px;font-weight:800;letter-spacing:.14em;color:#d7ecff;
+}
+.idle-card .cue i{font-style:normal;animation:bob 1.6s var(--ease) infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.hint{
+  position:absolute;bottom:13px;left:50%;transform:translateX(-50%);z-index:23;
+  border:1px solid #ffffff75;border-radius:100px;padding:8px 15px;
+  background:#ffffff25;backdrop-filter:blur(12px);box-shadow:0 3px 14px #0a62a61a;
+  font-size:11px;font-weight:800;letter-spacing:.13em;white-space:nowrap;pointer-events:none;
+}
+
+/* ---------- 07 / phones and tablets ---------- */
+@media(max-width:950px){
+  header{padding:0 18px}
+  nav button{font-size:13px}
+  .talk{font-size:17px}
+  .depot-label{left:18px}
+}
+@media(max-width:700px){
+  header{height:auto;padding:9px 14px 7px;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:3px}
+  .logo{width:94px}
+  .wordmark{font-size:33px}
+  .talk{font-size:17px;grid-column:2;grid-row:1;align-self:center}
+  /* flex-wrap centres each row it makes; a grid would strand the remainder
+     against column one */
+  nav{grid-row:2;grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1px 14px}
+  nav button{font-size:12.5px;padding:3px 0}
+  .stage{min-height:560px;--rail:17px}
+  .depot-label,.hint{display:none}
+  .backdrop{font-size:clamp(58px,17vw,120px);top:57%}
+  .label{font-size:calc(var(--h)*.225)}
+  .content{padding:.6em .7em}
+  .content h1,.content h2{font-size:1.86em}
+  .stats{gap:.28em;margin:.42em auto .15em}
+  .stats div{padding:.3em .1em}
+  .chips{gap:.3em;margin-top:.5em}
+  .chip{padding:.3em .62em;font-size:.78em}
+  .certs{grid-template-columns:1fr;gap:.34em}
+  .degree{padding:.75em .85em}
+  .degree .deg-title{font-size:1.3em}
+  .cards{gap:.34em}
+  .cards article{grid-template-columns:1fr;gap:0;padding:.42em .55em .46em .7em}
+  .cards small{grid-column:1;grid-row:auto;text-align:left;margin-top:.04em}
+  .idle-card{top:30%;width:92%}
+  .idle-card h1{font:700 clamp(28px,8.6vw,44px)/.95 var(--display)}
+  .finger::before{width:10px}
+  .finger::after{width:16px}
+}
+
+/* The crane is the navigation, so it always runs. */
+</style>
+</head>
+<body>
+
+<header>
+  <button class="logo" type="button" aria-label="Portfolio Depot — back to the pile" data-pick="home">
+    <img src="logo.png" alt="" aria-hidden="true">
+    <span class="wordmark" aria-hidden="true">parth<span>.</span></span>
+  </button>
+  <nav aria-label="Portfolio sections">
+    <button data-pick="0">Intro</button><button data-pick="1">Experience</button><button data-pick="2">Projects</button><button data-pick="3">Achievements</button><button data-pick="4">Certs</button><button data-pick="5">Education</button><button data-pick="6">Resume</button>
+  </nav>
+  <a class="talk" href="mailto:parth.shethia25@gmail.com">Let's Talk ↗</a>
+</header>
+
+<main class="stage idle" id="stage" aria-label="Interactive portfolio depot">
+  <div class="depot-label" aria-hidden="true">PARTH'S PORTFOLIO DEPOT</div>
+  <div class="backdrop" aria-hidden="true">PORTFOLIO</div>
+  <div class="rail" aria-hidden="true"></div>
+  <div class="crane" id="crane" aria-hidden="true">
+    <div class="carriage"><i class="wheel"></i><i class="wheel"></i></div>
+    <div class="rod"></div>
+    <div class="grip"></div>
+    <div class="finger left"></div>
+    <div class="finger right"></div>
+  </div>
+  <div class="idle-card" id="idleCard" aria-hidden="true">
+    <div class="eyebrow">APPLICATION SECURITY · <b>MUMBAI, INDIA</b></div>
+    <h1>Parth Sushil <em>Shethia</em></h1>
+    <p class="role">Application Security Engineer — web &amp; API pentesting, SAST/DAST automation, AI&nbsp;/&nbsp;LLM security</p>
+    <div class="cue">PICK A CONTAINER <i>↓</i></div>
+  </div>
+  <div class="hint" id="hint" aria-hidden="true">PICK A CONTAINER ↓</div>
+  <div class="sr-only" id="status" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+/* =============================================================
+   CONTENT — everything the page says lives in this one array.
+   ============================================================= */
+const GH   = 'https://github.com/parthshethia25';
+const LI   = 'https://www.linkedin.com/in/parthshethia';
+const MAIL = 'mailto:parth.shethia25@gmail.com';
+const CV   = 'https://drive.google.com/file/d/1NssAvEswpJUByjtMiFusPVR2y6rpUoqn/view?usp=sharing';
+const ext  = 'target="_blank" rel="noopener noreferrer"';
+
+const sections = [
+  {
+    c:'#e5322d', dark:'#a91f1b', accent:'#ff7a70',
+    label:['START','HERE'], tag:'PSS', name:'Intro',
+    kicker:'01 / Parth Sushil Shethia',
+    heading:`Hi, I'm <em>Parth.</em>`,
+    body:`
+      <p class="lede"><b>Application Security Engineer</b> — I build automated AppSec pipelines, hunt real vulnerabilities in web and API surfaces, and harden AI&nbsp;/&nbsp;LLM systems.</p>
+      <div class="stats">
+        <div><b>10+</b><span>Months of AppSec practice</span></div>
+        <div><b>100+</b><span>Validated vulnerabilities</span></div>
+        <div><b>75+</b><span>High &amp; Critical severity</span></div>
+      </div>
+      <p class="meta">CEH · BSCP · eJPT · AWS Certified AI Practitioner — Mumbai, India</p>
+      <div class="chips">
+        <a class="chip" href="${GH}" ${ext}>GitHub ↗</a>
+        <a class="chip" href="${LI}" ${ext}>LinkedIn ↗</a>
+        <a class="chip" href="${MAIL}">Email ↗</a>
+      </div>`
+  },
+  {
+    c:'#1d55d8', dark:'#123a9c', accent:'#8fb6ff',
+    label:['EXPERI','ENCE'], tag:'02', name:'Experience',
+    kicker:'02 / Where I have worked',
+    heading:`My <em>experience.</em>`,
+    body:`
+      <div class="cards">
+        <article>
+          <span class="src">Truemeds</span><small>Dec 2026 — Present</small>
+          <b>Security Engineer Intern</b>
+          <p>Building the security function from the ground up — with no security team in place before, the work spans application security and penetration testing through to logging and monitoring.</p>
+        </article>
+        <article>
+          <span class="src">Self-employed</span><small>Aug 2026 — Present</small>
+          <b>Independent Security Researcher</b>
+          <p>Vulnerability research across VRPs and open-source projects; credited fixes in Angular and Digipost.</p>
+        </article>
+        <article>
+          <span class="src">JioStar</span><small>Feb 2026 — Aug 2026</small>
+          <b>Cyber Security Intern</b>
+          <p>Built a 4-stage AppSec pipeline — SAST, DAST, SAST-to-DAST validation and AI-guided testing — cutting end-to-end testing from 5 days to about 1 hour. 100+ validated findings across 16 engagements.</p>
+        </article>
+        <article>
+          <span class="src">Mahen Technologies</span><small>Jun 2025 — Sep 2025</small>
+          <b>Cybersecurity Analyst Intern</b>
+          <p>15+ digital forensic investigations across storage, mobile and email artifacts; authored 20+ evidentiary reports and chain-of-custody documents.</p>
+        </article>
+      </div>`
+  },
+  {
+    c:'#f26a1f', dark:'#b84a10', accent:'#ffa472',
+    label:['PRO','JECTS'], tag:'03', name:'Projects',
+    kicker:'03 / Things I built',
+    heading:`What I <em>build.</em>`,
+    body:`
+      <div class="cards">
+        <article>
+          <span class="src">Burp extension</span><small>Java · MIT</small>
+          <b>Burp Fingerprint Bridge</b>
+          <p>Some hosts load fine in a browser but block the same request from Burp, because Burp's TLS handshake does not look like a browser's. This extension routes selected hosts over a browser-like TLS profile and hands the response back to Burp — Proxy, Repeater, Intruder and Scanner included. <a class="go" href="https://github.com/ParthShethia25/burp-fingerprint-bridge" ${ext}>GitHub ↗</a></p>
+        </article>
+        <article>
+          <span class="src">Kubernetes security</span><small>Go · Python · Falco</small>
+          <b>Adaptive IPS using Echo State Networks</b>
+          <p>A container-security IPS pairing Echo State Networks with Falco runtime detection — 80%+ detection of APT and ransomware-style syscall behaviour, with automated NetworkPolicy isolation. <a class="go" href="https://github.com/ParthShethia25/Adaptive-Ips-for-Kubernetes-using-ESN" ${ext}>GitHub ↗</a></p>
+        </article>
+      </div>`
+  },
+  {
+    c:'#f6b919', dark:'#c08a0a', accent:'#ffd96b',
+    label:['ACHIEVE','MENTS'], tag:'04', name:'Achievements',
+    kicker:'04 / Research & results',
+    heading:`Proof of <em>work.</em>`,
+    body:`
+      <div class="cards">
+        <article>
+          <span class="src">Google OSS VRP</span><small>Fix merged</small>
+          <b>Angular · dev-infra</b>
+          <p>A security issue in Angular's developer infrastructure, reported and publicly fixed. <a class="go" href="https://github.com/angular/dev-infra/pull/3986" ${ext}>PR #3986 ↗</a></p>
+        </article>
+        <article>
+          <span class="src">Security advisory</span><small>CVSS 4.2</small>
+          <b>Digipost · certificate-validator</b>
+          <p>Credited reporter of an OCSP validation flaw. <a class="go" href="https://github.com/digipost/certificate-validator/security/advisories/GHSA-hrv5-p9v8-qh29" ${ext}>GHSA-hrv5-p9v8-qh29 ↗</a></p>
+        </article>
+        <article>
+          <span class="src">IEEE publication</span><small>HSWTech 2025</small>
+          <b>Decentralized Ticketing</b>
+          <p>A blockchain solution for secure and fair event access. <a class="go" href="https://ieeexplore.ieee.org/document/11278149" ${ext}>IEEE Xplore ↗</a></p>
+        </article>
+      </div>`
+  },
+  {
+    c:'#0ea5c6', dark:'#06687f', accent:'#63d9f5',
+    label:['CERTI','FICATES'], tag:'05', name:'Certifications',
+    kicker:'05 / Verified credentials',
+    heading:`Trusted <em>credentials.</em>`,
+    body:`
+      <div class="certs">
+        <a class="cert" href="https://drive.google.com/drive/folders/1ymVDa64FEiyUU7AwQ-EaDh1ikcxik-MN" ${ext}>
+          <b>Certified Ethical Hacker ↗</b><span>EC-Council · CEH</span>
+        </a>
+        <a class="cert" href="https://portswigger.net/web-security/e/c/5f9594102091aebc" ${ext}>
+          <b>Burp Suite Certified Practitioner ↗</b><span>PortSwigger · BSCP</span>
+        </a>
+        <a class="cert" href="https://certs.ine.com/a67deb8e-017d-4a6a-ae73-218143723be8" ${ext}>
+          <b>Junior Penetration Tester ↗</b><span>INE · eJPT</span>
+        </a>
+        <a class="cert" href="https://www.credly.com/earner/earned/badge/3ed34f63-b294-4491-9a4a-0b3d2445bc64" ${ext}>
+          <b>AWS Certified AI Practitioner ↗</b><span>Amazon Web Services</span>
+        </a>
+      </div>
+      <p>Hands-on, exam-based credentials — offensive web and network practice, backed by applied AI and cloud knowledge.</p>`
+  },
+  {
+    c:'#1f9c74', dark:'#13664b', accent:'#6fe0ba',
+    label:['EDU','CATION'], tag:'06', name:'Education',
+    kicker:'06 / Education',
+    heading:`Where I <em>learned.</em>`,
+    body:`
+      <div class="degree">
+        <div class="deg-title">B.Tech, Computer Science &amp; Engineering</div>
+        <div class="deg-spec">IoT · Cybersecurity · Blockchain Technology</div>
+        <div class="deg-school">SVKM's Dwarkadas J. Sanghvi College of Engineering · Mumbai, India</div>
+        <div class="deg-when">AUG 2022 — JUN 2026</div>
+      </div>
+      <p>Four years specialising in security alongside IoT and blockchain — where the published research and the first internships began.</p>`
+  },
+  {
+    c:'#7b3fd4', dark:'#4e2290', accent:'#c3a6ff',
+    label:['RE','SUME'], tag:'07', name:'Resume',
+    kicker:'07 / Resume & contact',
+    heading:`Get my <em>resume.</em>`,
+    body:`
+      <p>The full version — experience, projects, technical skills and certifications on one page.</p>
+      <a class="email" href="${CV}" ${ext}>Open resume on Google Drive ↗</a>
+      <div class="chips">
+        <a class="chip" href="${MAIL}">parth.shethia25@gmail.com</a>
+        <a class="chip" href="${GH}" ${ext}>GitHub ↗</a>
+        <a class="chip" href="${LI}" ${ext}>LinkedIn ↗</a>
+      </div>`
+  }
+];
+
+/* The tumbled heap: x, y as fractions of the stage, then rotateX / Y / Z. */
+const pileDesktop = [
+  [.480,.660,-14,-24,  6],
+  [.135,.875,-16, 28, 16],
+  [.360,.905,-12,-20,-10],
+  [.610,.885,-14, 24, 12],
+  [.860,.865,-16,-30,-14],
+  [.250,.675,-14, 30,-12],
+  [.735,.665,-14,-26, 16]
+];
+const pilePhone = [
+  [.500,.640],[.190,.915],[.500,.945],[.810,.905],[.215,.775],[.520,.790],[.805,.760]
+];
+
+/* =============================================================
+   RIG
+   ============================================================= */
+const stage  = document.getElementById('stage');
+const crane  = document.getElementById('crane');
+const status = document.getElementById('status');
+const hint   = document.getElementById('hint');
+/* The crane is how you move around this page, so it always animates. */
+const moving = true;
+
+const logoImg = document.querySelector('.logo img');
+logoImg.addEventListener('load', () => logoImg.closest('.logo').classList.add('has-logo'));
+if (logoImg.complete && logoImg.naturalWidth) logoImg.closest('.logo').classList.add('has-logo');
+
+const KEYS = ['x','y','w','h','d','rx','ry','rz'];
+const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+const lerp  = (a,b,t) => a + (b - a) * t;
+const sub   = (t,a,b) => clamp((t - a) / (b - a), 0, 1);
+const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+const easeOut   = t => 1 - Math.pow(1 - t, 3);
+const easeIn    = t => t * t * t;
+/* a grab should overshoot a touch, the way a real clamp snaps shut */
+const easeOutBack = t => 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2);
+const pause = ms => moving ? new Promise(r => setTimeout(r, ms)) : Promise.resolve();
+
+const boxes = sections.map((s, i) => {
+  const box = document.createElement('section');
+  box.className = 'container';
+  box.dataset.index = i;
+  box.style.setProperty('--c', s.c);
+  box.style.setProperty('--dark', s.dark);
+  box.style.setProperty('--accent', s.accent);
+  const door = side => `<div class="door ${side}"><div class="door-skin"><div class="label">${s.label.join('<br>')}</div><i class="latch"></i>${side === 'right' ? `<span class="tag">${s.tag}</span>` : ''}</div><div class="door-inner"></div></div>`;
+  const tag = i === 0 ? 'h1' : 'h2';
+  box.innerHTML = `
+    <div class="lift"><div class="cube">
+      <div class="face back"></div><div class="face end left"></div><div class="face end right"></div>
+      <div class="face top"></div><div class="face bottom"></div>
+      <div class="interior" aria-hidden="true"></div>
+      <div class="front" aria-hidden="true">${door('left')}${door('right')}</div>
+      <button class="pick-button" type="button" aria-label="Open the ${s.name} container" aria-expanded="false"></button>
+    </div></div>
+    <div class="reader" inert aria-hidden="true"><div class="content">
+      <div class="kicker">${s.kicker}</div>
+      <${tag} tabindex="-1" id="heading-${i}">${s.heading}</${tag}>
+      ${s.body}
+    </div></div>`;
+  box.querySelector('.pick-button').addEventListener('click', () => request(i));
+  stage.append(box);
+  return box;
+});
+
+let metrics, held = null, busy = false, queued, resizePending = false;
+let rig = { x:0, drop:12, span:250, finger:36, jaw:22 };
+
+/* ---------- measurement ---------- */
+function measure() {
+  const sw = stage.clientWidth, sh = stage.clientHeight, mobile = innerWidth <= 700;
+  const w = mobile ? Math.min(170, sw * .36) : clamp(sw * .20, 190, 310);
+  /* Phones get a slightly taller box: the lifted width is capped by the
+     screen, so height is the only room left for the text. */
+  const h = w * (mobile ? .66 : .43);
+  const d = w * (mobile ? .54 : .40);
+  /* Open doors project about 2.1x the body width, so the width guard keeps
+     them inside the frame on desktop; phones trade that for readable type. */
+  const factor = Math.min(mobile ? 2.5 : 2.3, sw * (mobile ? .92 : .66) / w, sh * .48 / h);
+  const rail = parseFloat(getComputedStyle(stage).getPropertyValue('--rail')) || 49;
+
+  const pile = pileDesktop.map((p, i) => {
+    const fx = mobile ? pilePhone[i][0] : p[0];
+    const fy = mobile ? pilePhone[i][1] : p[1];
+    /* clamp against the PROJECTED footprint: a box yawed 30 degrees is far
+       wider on screen than its flat width, and was clipping the stage edge */
+    const ph = h * Math.cos(rad(p[2])) + d * Math.sin(rad(p[2]));
+    const pw = w * Math.cos(rad(p[3])) + d * Math.sin(rad(p[3]));
+    return {
+      x: clamp(fx * sw, pw / 2 + 6, sw - pw / 2 - 6),
+      y: clamp(fy * sh, rail + 120, sh - ph / 2 - (mobile ? 20 : 46)),
+      w, h, d, rx: p[2], ry: p[3], rz: p[4]
+    };
+  });
+
+  const dh = h * factor;
+  metrics = {
+    sw, sh, mobile, rail, pile,
+    display: {
+      x: sw * .5,
+      y: clamp(sh * .33, rail + 70 + dh / 2, sh - dh / 2 - 24),
+      w: w * factor, h: dh, d: d * factor, rx: 0, ry: 0, rz: 0
+    }
+  };
+}
+
+/* ---------- drawing ---------- */
+function place(i, p) {
+  const b = boxes[i];
+  for (const k of KEYS) b.style.setProperty('--' + k, p[k] + (k[0] === 'r' ? 'deg' : 'px'));
+}
+function stack() {
+  boxes.forEach((b, i) => b.style.setProperty('--z', Math.round(metrics.pile[i].y / metrics.sh * 8) + 1));
+}
+function drawRig(p) {
+  rig = { ...p };
+  crane.style.left = p.x + 'px';
+  crane.style.setProperty('--drop',   Math.max(4, p.drop) + 'px');
+  crane.style.setProperty('--span',   Math.max(40, p.span) + 'px');
+  crane.style.setProperty('--finger-length', p.finger + 'px');
+  crane.style.setProperty('--jaw',    p.jaw + 'deg');
+}
+
+/* The claw pose is DERIVED from the box pose, so they move as one body. */
+const rad = deg => Math.abs(deg) * Math.PI / 180;
+const projW = p => p.w * Math.cos(rad(p.ry)) + p.d * Math.sin(rad(p.ry));
+const projH = p => p.h * Math.cos(rad(p.rx)) + p.d * Math.sin(rad(p.rx));
+
+function pose(p, jaw = 0) {
+  return {
+    x: p.x,
+    drop: Math.max(4, p.y - projH(p) / 2 - metrics.rail - 43),
+    span: projW(p) * 1.06,
+    finger: clamp(projH(p) * .3, 28, 86),
+    jaw
+  };
+}
+function parked(x, jaw = 22) {
+  return {
+    x: clamp(x, 46, metrics.sw - 46), drop: 10,
+    span: metrics.pile[0].w * 1.06,
+    finger: clamp(metrics.pile[0].h * .3, 28, 86), jaw
+  };
+}
+
+/* ---------- the clock ---------- */
+function tween(ms, fn) {
+  if (!moving || ms <= 0) { fn(1, 1); return Promise.resolve(); }
+  return new Promise(resolve => {
+    let start;
+    const tick = now => {
+      if (start === undefined) start = now;
+      const t = clamp((now - start) / ms, 0, 1);
+      fn(t, t);
+      if (t < 1) requestAnimationFrame(tick); else resolve();
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+function moveRig(to, ms, easing = easeInOut) {
+  const from = { ...rig };
+  crane.classList.toggle('travel', Math.abs(to.x - from.x) > 6);
+  return tween(ms, t => {
+    const e = easing(t), p = {};
+    for (const k in from) p[k] = lerp(from[k], to[k], e);
+    drawRig(p);
+  }).then(() => crane.classList.remove('travel'));
+}
+
+/* ONE continuous move for the whole carry: rise, traverse, grow, settle.
+   Each channel has its own slice of the timeline, so nothing ever stops
+   dead in the middle — that was the stop-start feel before. */
+function carry(i, from, to, ms, mode) {
+  const win = mode === 'lift'
+    ? { y:[0,.70], x:[.16,.94], size:[.10,.86], rot:[.06,.80], sway:1.7 }
+    : { y:[.28,1],  x:[.06,.62], size:[0,.52],  rot:[.04,.58], sway:1.0 };
+
+  crane.classList.toggle('travel', Math.abs(to.x - from.x) > 6);
+  return tween(ms, (t, raw) => {
+    const ey = easeInOut(sub(t, win.y[0], win.y[1]));
+    const ex = easeInOut(sub(t, win.x[0], win.x[1]));
+    const es = easeInOut(sub(t, win.size[0], win.size[1]));
+    const er = easeInOut(sub(t, win.rot[0], win.rot[1]));
+
+    const p = {
+      x:  lerp(from.x,  to.x,  ex),
+      y:  lerp(from.y,  to.y,  ey),
+      w:  lerp(from.w,  to.w,  es),
+      h:  lerp(from.h,  to.h,  es),
+      d:  lerp(from.d,  to.d,  es),
+      rx: lerp(from.rx, to.rx, er),
+      ry: lerp(from.ry, to.ry, er),
+      rz: lerp(from.rz, to.rz, er)
+    };
+
+    /* pendulum: a damped swing that is mathematically zero at the end */
+    const amp = win.sway * Math.sin(raw * Math.PI) * Math.pow(1 - raw, .9);
+    const osc = Math.sin(raw * Math.PI * 2.4) * amp;
+    p.rz += osc;
+    p.x  += osc * 2.1;
+
+    place(i, p);
+    drawRig(pose(p));
+  }).then(() => {
+    crane.classList.remove('travel');
+    place(i, to);
+    drawRig(pose(to));
+  });
+}
+
+/* ---------- state ---------- */
+function layout() {
+  /* keep the idle claw where it is RELATIVE to the stage: holding its absolute
+     x meant a resize could strand it against an edge for good */
+  const frac = metrics && metrics.sw ? clamp(rig.x / metrics.sw, 0, 1) : .5;
+  measure();
+  stack();
+  boxes.forEach((b, i) => place(i, i === held ? metrics.display : metrics.pile[i]));
+  drawRig(held !== null ? pose(metrics.display) : parked(frac * metrics.sw));
+}
+
+function openBox(i, on) {
+  const b = boxes[i], reader = b.querySelector('.reader'), btn = b.querySelector('.pick-button');
+  b.classList.toggle('is-open', on);
+  reader.inert = !on;
+  reader.setAttribute('aria-hidden', String(!on));
+  btn.setAttribute('aria-expanded', String(on));
+  btn.tabIndex = on ? -1 : 0;
+  const content = reader.querySelector('.content');
+  if (on) {
+    content.scrollTop = 0;
+    requestAnimationFrame(() => markScroll(content, reader));
+    content.onscroll = () => markScroll(content, reader);
+  } else {
+    reader.classList.remove('scrollable');
+  }
+}
+function markScroll(content, reader) {
+  const more = content.scrollHeight - content.clientHeight - content.scrollTop > 6;
+  reader.classList.toggle('scrollable', more);
+}
+
+function markNav(i) {
+  document.querySelectorAll('nav [data-pick]').forEach(n => {
+    if (Number(n.dataset.pick) === i) n.setAttribute('aria-current', 'true');
+    else n.removeAttribute('aria-current');
+  });
+}
+function phase(msg) { hint.textContent = msg; status.textContent = msg; }
+const travelTime = dx => clamp(Math.abs(dx) * 1.15, 700, 1500);
+
+/* ---------- put the held container back in the pile ---------- */
+async function putBack() {
+  if (held === null) return;
+  const i = held, slot = metrics.pile[i], from = metrics.display;
+
+  phase('CLOSING DOORS');
+  openBox(i, false);
+  await pause(700);
+
+  phase('RETURNING CONTAINER');
+  await carry(i, from, slot, 1900 + travelTime(slot.x - from.x) * .4, 'return');
+  await pause(200);
+
+  phase('RELEASING CLAMP');
+  crane.classList.remove('locked');
+  await moveRig(pose(slot, 26), 380, easeOut);
+  boxes[i].classList.remove('held');
+  held = null;
+  markNav(-1);
+  await pause(160);
+  await moveRig(parked(slot.x), 520, easeInOut);
+}
+
+/* ---------- the pick sequence ---------- */
+async function request(i, focus = true) {
+  if (busy) { queued = { i, focus }; return; }
+  const home = i === 'home' || i === null;
+  if (!home && (!Number.isInteger(i) || i < 0 || i >= boxes.length)) return;
+  if (!home && i === held) {
+    boxes[i].querySelector('.content h1,.content h2').focus({ preventScroll: true });
+    return;
+  }
+  if (home && held === null) return;
+
+  busy = true;
+  stage.classList.add('busy');
+  try {
+    await putBack();
+
+    if (home) {
+      stage.classList.add('idle');
+      phase('PICK A CONTAINER ↓');
+      status.textContent = 'Back to the pile. Six containers to choose from.';
+      return;
+    }
+
+    stage.classList.remove('idle');
+    const slot = metrics.pile[i], b = boxes[i];
+
+    /* The arcade beats: track across, hang over the prize, drop slow,
+       snap shut, let it settle, then haul it up. */
+    phase('TRACKING TO ' + sections[i].name.toUpperCase());
+    await moveRig(parked(slot.x), travelTime(slot.x - rig.x), easeInOut);
+    await pause(260);
+
+    b.classList.add('fetching');
+    phase('LOWERING CLAW');
+    const down = pose(slot, 26);
+    await moveRig({ ...down, drop: down.drop + 9 }, 1000, easeInOut);
+    await moveRig(down, 190, easeOut);          // the little landing clunk
+
+    phase('CLAMPING');
+    await moveRig(pose(slot, 0), 430, easeOutBack);
+    crane.classList.add('locked');
+    await pause(360);
+
+    b.classList.remove('fetching');
+    b.classList.add('held');
+    held = i;
+
+    phase('LIFTING TO THE STAGE');
+    await carry(i, slot, metrics.display, 2100 + travelTime(metrics.display.x - slot.x) * .4, 'lift');
+    await pause(300);
+
+    phase('OPENING DOORS');
+    openBox(i, true);
+    markNav(i);
+    await pause(980);
+
+    phase('PICK A CONTAINER ↓');
+    status.textContent = `${sections[i].name} container open.`;
+    if (focus && !queued) b.querySelector('.content h1,.content h2').focus({ preventScroll: true });
+  } finally {
+    busy = false;
+    stage.classList.remove('busy');
+    if (resizePending) { resizePending = false; layout(); }
+    if (queued) { const next = queued; queued = null; request(next.i, next.focus); }
+  }
+}
+
+/* ---------- wiring ---------- */
+document.querySelectorAll('[data-pick]').forEach(el => {
+  const v = el.dataset.pick;
+  el.addEventListener('click', () => request(v === 'home' ? 'home' : Number(v)));
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); request('home'); }
+});
+
+let resizeTimer;
+addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (busy) resizePending = true; else layout(); }, 90);
+});
+
+layout();
+</script>
+</body>
+</html>
